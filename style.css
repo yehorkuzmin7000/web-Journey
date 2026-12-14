@@ -1,0 +1,325 @@
+:root {
+  --bg-dark: #09131e;
+  --bg-card: #060d15;
+  --accent-cyan: #00d2be;
+  --accent-gold: #e69d24;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(255, 255, 255, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  background-image: radial-gradient(circle at 50% 20%, #102438 0%, #070f18 100%);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+.wiki-container {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Верхня панель */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* Заголовок статті */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  font-weight: 400;
+}
+
+.btn-outline {
+  background: transparent;
+  border: none;
+  color: var(--accent-cyan);
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-left: 15px;
+}
+
+/* Вступна сітка (Текст + Інфобокс) */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.intro-text p {
+  margin-bottom: 15px;
+}
+
+.underlined-title {
+  text-decoration: underline;
+  margin-top: 20px;
+}
+
+.intro-text ul {
+  margin-left: 25px;
+  margin-bottom: 15px;
+}
+
+.platform-note {
+  margin-top: 25px;
+  font-size: 0.95rem;
+}
+
+.pc-badge {
+  display: inline-block;
+  border: 1px solid var(--accent-gold);
+  color: #fff;
+  background: #1a150e;
+  padding: 2px 6px;
+  font-weight: bold;
+  font-size: 0.8rem;
+  margin-right: 6px;
+}
+
+/* Інфобокс справа */
+.infobox {
+  background-color: var(--bg-card);
+  border: 1px solid var(--accent-gold);
+  padding: 12px;
+  align-self: start;
+}
+
+.infobox-title {
+  text-align: center;
+  color: var(--accent-cyan);
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.logo-placeholder {
+  background: linear-gradient(90deg, #e7c07b, #f4d69c, #e7c07b);
+  color: #3a230a;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 6px;
+  padding: 14px 5px;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.infobox-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.infobox-table th {
+  text-align: right;
+  color: var(--accent-cyan);
+  padding: 8px 12px 8px 0;
+  vertical-align: top;
+  width: 45%;
+}
+
+.infobox-table td {
+  padding: 8px 0;
+  color: #fff;
+}
+
+/* Секції контенту */
+.content-section {
+  margin-bottom: 40px;
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.edit-icon {
+  font-size: 0.9rem;
+  color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+/* Сітка: Скріншоти зліва + Текст справа */
+.media-text-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 25px;
+}
+
+.screenshots-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wiki-img img {
+  width: 100%;
+  display: block;
+  border-radius: 2px;
+  transition: transform 0.2s ease;
+}
+
+.wiki-img img:hover {
+  transform: scale(1.02);
+}
+
+.story-column p {
+  margin-bottom: 16px;
+}
+
+/* Стилізовані цитати з помаранчевими лапками */
+.journey-quote {
+  position: relative;
+  padding: 15px 30px;
+  margin: 20px 0;
+  font-style: italic;
+}
+
+.journey-quote::before {
+  content: "“";
+  position: absolute;
+  left: 0;
+  top: -5px;
+  font-size: 2.5rem;
+  color: var(--accent-gold);
+  font-style: normal;
+  line-height: 1;
+}
+
+.journey-quote::after {
+  content: "”";
+  position: absolute;
+  right: 5px;
+  bottom: 15px;
+  font-size: 2.5rem;
+  color: var(--accent-gold);
+  font-style: normal;
+  line-height: 1;
+}
+
+.quote-title {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.journey-quote footer {
+  text-align: right;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 0.85rem;
+  margin-top: 8px;
+  color: #fff;
+}
+
+.fan-list {
+  margin: 15px 0 25px 25px;
+}
+
+/* Блок трейлера */
+.trailer-box {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  margin-bottom: 10px;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.caption {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Адаптивність для мобільних */
+@media (max-width: 768px) {
+  .intro-grid,
+  .media-text-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .infobox {
+    order: -1;
+  }
+}
+
+.trailer-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+.trailer-card img {
+  width: 100%;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.trailer-card:hover img {
+  transform: scale(1.03);
+}
+
+.trailer-play-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(9, 19, 30, 0.9);
+  color: #fff;
+  border: 1px solid var(--accent-cyan);
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
